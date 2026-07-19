@@ -61,17 +61,9 @@
   }
 
   function formatDuration(words, suffix) {
-    if (words <= 0) return `~0s ${suffix}`;
-    const totalSeconds = Math.round((words / LEARNING_WPM) * 60);
-    if (totalSeconds < 60) {
-      return `~${Math.max(totalSeconds, 1)}s ${suffix}`;
-    }
-    const minutes = Math.floor(totalSeconds / 60);
-    const seconds = totalSeconds % 60;
-    if (seconds === 0) {
-      return `~${minutes} min ${suffix}`;
-    }
-    return `~${minutes}m ${seconds}s ${suffix}`;
+    if (words <= 0) return `~0 min ${suffix}`;
+    const minutes = Math.max(1, Math.round(words / LEARNING_WPM));
+    return `~${minutes} min ${suffix}`;
   }
 
   function formatReadTime(words) {
