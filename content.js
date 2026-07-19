@@ -57,12 +57,18 @@
   }
 
   function formatWordCount(n) {
-    return n.toLocaleString("en-US");
+    return roundWords(n).toLocaleString("en-US");
+  }
+
+  function roundWords(n) {
+    if (n <= 0) return 0;
+    return Math.round(n / 50) * 50;
   }
 
   function formatDuration(words, suffix) {
-    if (words <= 0) return `~0 min ${suffix}`;
-    const minutes = Math.max(1, Math.round(words / LEARNING_WPM));
+    const w = roundWords(words);
+    if (w <= 0) return `~0 min ${suffix}`;
+    const minutes = Math.max(1, Math.round(w / LEARNING_WPM));
     return `~${minutes} min ${suffix}`;
   }
 
@@ -74,9 +80,18 @@
     return formatDuration(words, "left");
   }
 
+  function roundPages(words) {
+    const pages = roundWords(words) / WORDS_PER_PAGE;
+    return Math.round(pages * 2) / 2;
+  }
+
+  function formatPageNumber(words) {
+    const pages = roundPages(words);
+    return Number.isInteger(pages) ? String(pages) : pages.toFixed(1);
+  }
+
   function formatPages(words) {
-    const pages = words / WORDS_PER_PAGE;
-    return `${pages.toFixed(1)} pages`;
+    return `${formatPageNumber(words)} pages`;
   }
 
   function textLooksLikeCutoff(text) {
@@ -253,7 +268,7 @@
   }
 
   function formatPagesShort(words) {
-    return (words / WORDS_PER_PAGE).toFixed(1);
+    return formatPageNumber(words);
   }
 
   function updateProgressUI() {
